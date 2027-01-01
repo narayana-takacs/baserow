@@ -1,0 +1,18 @@
+# Run the Elevate build locally:
+#   docker compose -f elevate/docker-compose.yml up -d --build
+# then open http://localhost:8080
+services:
+  baserow:
+    build:
+      context: ..
+      dockerfile: elevate/Dockerfile
+    image: elevate-baserow:local
+    environment:
+      BASEROW_PUBLIC_URL: ${BASEROW_PUBLIC_URL:-http://localhost:8080}
+    ports:
+      - "8080:80"
+    volumes:
+      - baserow_data:/baserow/data
+    restart: unless-stopped
+volumes:
+  baserow_data:

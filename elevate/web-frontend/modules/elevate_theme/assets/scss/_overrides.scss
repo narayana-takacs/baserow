@@ -1,0 +1,29 @@
+// Elevate Psych Services palette, sampled from elevate-psych.com on 2027-01-01.
+//   logo orange #ff683c, sun amber #ffb152, coral #f08e80, navy #0b0d63, cream #fdf0e6
+//
+// Baserow declares every palette colour with !default, so defining them here,
+// before Baserow's own stylesheet is imported, replaces them everywhere without
+// touching Baserow's files. Keep this file to variable overrides only.
+
+// Accent: Baserow's "blue" scale drives buttons, links, focus and selection.
+$palette-blue-50: #fff4f0;
+$palette-blue-100: #ffe4da;
+$palette-blue-200: #ffc9b8;
+$palette-blue-300: #ffb29c;
+$palette-blue-400: #f98b6c;
+$palette-blue-500: #e35d3a;
+$palette-blue-600: #d25233;
+$palette-blue-700: #bd482c;
+$palette-blue-800: #9e3c25;
+$palette-blue-900: #84321f;
+$palette-blue-1000: #6a2819;
+$palette-blue-1100: #4f1e13;
+$palette-indigo-500: #0b0d63;
+
+// Warm cream for the lightest backgrounds (sidebar, hover rows).
+$palette-neutral-25: #fdf8f4;
+$palette-neutral-50: #fcf3ec;
+
+// Navy for the darkest text, as on the website's headings.
+$palette-neutral-1200: #1c1f5a;
+$palette-neutral-1300: #0b0d63;
