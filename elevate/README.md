@@ -42,18 +42,37 @@ only the MIT-licensed open source edition is used; the `premium/` and
 | --- | --- | --- |
 | Colours | Baserow's palette variables are `!default`; ours are defined first | `web-frontend/modules/elevate_theme/assets/scss/_overrides.scss` |
 | Logo | Baserow's plugin logo hook (`getLogoComponent`) | `components/ElevateLogo.vue`, `static/img/logo.png` |
+| Login logo size | One small rule after Baserow's styles | `assets/scss/_components.scss` |
 | Collapsed sidebar icon | Vite alias for `logoOnly.svg` | `module.js`, `static/img/logo-mark.png` |
 | Favicon and tab title | Replaces core's keyed favicon links and title | `module.js`, `public/elevate/` |
 
 Colours were sampled from elevate-psych.com on 1 Jan 2027: logo orange
 `#ff683c`, sun amber `#ffb152`, coral `#f08e80`, navy `#0b0d63`, cream `#fdf0e6`.
-The logo PNG was cut from the website's header; swap in the original logo file
-at the same path if you have it.
+The logo PNG was cut from the website's header and laid out on one line so it
+reads at Baserow's small logo height; swap in an original one-line logo file at
+the same path if you have one.
 
 Known quirk: single select option colours named "blue" now show in the accent
 colour, because Baserow builds that swatch from the same palette.
 
-## Don't put here
+## Secrets (this repository is public)
 
-This repository is public. Keep tokens, `.env` files, database dumps and any
-client or financial data out of it.
+- Tokens live only in `elevate/.env`, which git ignores. `elevate/.env.example`
+  shows the names with empty values. Compose files read `${TUNNEL_TOKEN}` from
+  it; no file in the repository holds a real value.
+- Run `git config core.hooksPath elevate/hooks` once per clone. The pre-commit
+  hook runs gitleaks on staged changes and refuses any `.env` file.
+- `.github/workflows/elevate-secret-scan.yml` runs gitleaks on every push to
+  `elevate`. Forks start with Actions off: enable it under the Actions tab, and
+  disable Baserow's own workflows there (CI, daily tests, project workflows) so
+  they don't run on your fork.
+- GitHub's secret scanning with push protection is a second net: check it's on
+  in Settings > Code security.
+- Keep database dumps and any client or financial data out of the repository
+  too. If a token is ever pushed, revoke it first; removing the commit is not
+  enough.
+
+## Login and remote access
+
+Baserow's own email and password login, behind a Cloudflare tunnel with
+Cloudflare Access limited to Katie's Google account. Steps: `CLOUDFLARE.md`.

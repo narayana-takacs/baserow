@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Blocks a commit that contains a token, key or password.
+# Install once per clone:   git config core.hooksPath elevate/hooks
+# Needs Docker (or a local gitleaks binary on PATH).
+set -euo pipefail
+GITLEAKS_IMAGE=zricethezav/gitleaks:v8.21.2
+root="$(git rev-parse --show-toplevel)"
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner --source "$root"
+else
+  docker run --rm -v "$root:/repo" -w /repo "$GITLEAKS_IMAGE" \
+    protect --staged --redact --no-banner --source /repo
+fi
+
+# Belt and braces: never commit an env file, whatever it contains.
+if git diff --cached --name-only | grep -E '(^|/)\.env$|\.env\.[^e]' | grep -v '\.env\.example$'; then
+  echo "Refusing to commit an .env file (listed above). Keep secrets out of git." >&2
+  exit 1
+fi

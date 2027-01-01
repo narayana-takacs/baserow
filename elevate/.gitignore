@@ -1,0 +1,3 @@
+# Secrets for the Cloudflare tunnel and any local settings. Never commit these.
+.env
+*.env

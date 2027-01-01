@@ -1,6 +1,9 @@
-import { writeFileSync, mkdirSync } from 'node:fs'
-import path from 'node:path'
-import { defineNuxtModule, addPlugin, createResolver } from 'nuxt/kit'
+import {
+  defineNuxtModule,
+  addPlugin,
+  addTemplate,
+  createResolver,
+} from 'nuxt/kit'
 
 // Elevate Psych Services theme for Baserow.
 //
@@ -19,13 +22,14 @@ export default defineNuxtModule({
     if (!previousCss) {
       throw new Error('elevate-theme must be loaded after Baserow core modules')
     }
-    mkdirSync(nuxt.options.buildDir, { recursive: true })
-    const wrapper = path.join(nuxt.options.buildDir, 'elevate-theme.scss')
-    writeFileSync(
-      wrapper,
-      `@import '${resolve('./assets/scss/overrides')}';\n` +
-        `@import '${previousCss.replace(/\.scss$/, '')}';\n`
-    )
+    const wrapper = addTemplate({
+      filename: 'elevate-theme.scss',
+      write: true,
+      getContents: () =>
+        `@import '${resolve('./assets/scss/overrides')}';\n` +
+        `@import '${previousCss.replace(/\.scss$/, '')}';\n` +
+        `@import '${resolve('./assets/scss/components')}';\n`,
+    }).dst
     nuxt.options.css[0] = wrapper
 
     // 2. Logo, through Baserow's plugin logo hook.

@@ -1,0 +1,8 @@
+// Small layout tweaks loaded after Baserow's styles. Keep this short: every rule
+// here depends on a Baserow class name that a release could rename.
+
+// The one-line Elevate logo needs a little more height than Baserow's 16px
+// wordmark to stay readable on the login and signup pages.
+.auth__logo {
+  height: 24px;
+}

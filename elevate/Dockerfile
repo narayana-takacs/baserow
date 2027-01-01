@@ -26,6 +26,8 @@ ENV BASEROW_OSS_ONLY=1 \
 RUN yarn run build
 
 FROM baserow/baserow:${BASEROW_VERSION}
+# Replace the stock frontend build as a whole (file types differ between builds).
+RUN rm -rf /baserow/web-frontend/.output
 COPY --from=frontend --chown=9999:9999 /baserow/web-frontend/.output /baserow/web-frontend/.output
 # Run only the MIT-licensed open source edition, frontend and backend.
 ENV BASEROW_OSS_ONLY=1

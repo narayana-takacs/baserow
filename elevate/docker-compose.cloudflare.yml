@@ -1,0 +1,25 @@
+# Adds a Cloudflare tunnel in front of Baserow, with no port open on the router.
+# Use together with docker-compose.yml:
+#
+#   cp elevate/.env.example elevate/.env     # then fill it in
+#   docker compose --env-file elevate/.env \
+#     -f elevate/docker-compose.yml -f elevate/docker-compose.cloudflare.yml \
+#     up -d --build
+#
+# Setup steps for the tunnel and the Access policy: elevate/CLOUDFLARE.md
+services:
+  baserow:
+    # Reachable only through the tunnel (and from this machine for admin use).
+    ports: !override
+      - "127.0.0.1:8080:80"
+    environment:
+      BASEROW_PUBLIC_URL: ${BASEROW_PUBLIC_URL:?set BASEROW_PUBLIC_URL in elevate/.env}
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in elevate/.env}
+    depends_on:
+      - baserow
+    restart: unless-stopped
